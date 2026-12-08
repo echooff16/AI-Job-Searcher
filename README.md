@@ -11,6 +11,7 @@ A job search assistant built on Claude Code and the Playwright MCP. It finds job
 - **Form pre-fill that never submits.** For a job you pick, the agent fills the application form from your `profile.md`, re-checks every field after a resume upload, then stops. It never clicks Submit, Apply or Send.
 - **No accounts, no passwords.** The agent never creates an account, never types a password and never accepts terms that create one. It stops and asks you instead.
 - **Human approval before acting.** The agent stops after each phase and waits. It stops on any CAPTCHA or bot check, asks before answering sponsorship or other personal questions, and never invents experience.
+- **Inbox check (optional).** A read-only prompt (`inbox_check.template.md`) that scans your email for application updates and sorts them into action needed, new leads, rejections and confirmations. It never sends, replies, deletes or marks anything, and ignores instructions inside emails.
 
 ## Files
 
@@ -18,7 +19,7 @@ A job search assistant built on Claude Code and the Playwright MCP. It finds job
 |---|---|
 | `task.template.md` | The agent's instructions: phases, skip rules, scoring, form rules, stop points. |
 | `profile.template.md` | Your details for forms. Copy to `profile.md` (git-ignored). |
-| `inbox_check.template.md` | Optional read-only prompt that summarises application emails. |
+| `inbox_check.template.md` | Optional read-only prompt that sorts application emails. |
 | `scan/` | Scripted job scan: feeds, Workday, company sites, job boards, filtering, scoring, report. |
 | `examples/jobs.sample.csv` | Example output with fake data. |
 
@@ -27,6 +28,7 @@ A job search assistant built on Claude Code and the Playwright MCP. It finds job
 1. Copy `task.template.md` to `task.md` and `profile.template.md` to `profile.md`, and fill in your own details. Put your resume in the same folder.
 2. Install Claude Code and the Playwright MCP (extension mode, so it uses your own Chrome).
 3. Open Claude Code in the folder and ask it to follow `task.md`.
+4. Optional: to check your inbox, connect your email to Claude and run the prompt in `inbox_check.template.md`.
 
 ### Scripted scan (optional)
 
@@ -51,7 +53,8 @@ Edit the company lists in `feeds.py`, `workday.py` and `other.py`, and the filte
 - Never use it to mass-apply. It is built to help one person review and apply to roles they actually want.
 
 ## Privacy
-Keep `profile.md`, `task.md`, resumes, trackers (`*.csv`), logs and `.env` files out of the repo. Only the templates and code belong here.
+
+`profile.md`, `task.md`, resumes, trackers (`*.csv`), logs and `.env` files are listed in `.gitignore`. Keep personal details out of the repo; only the templates and code belong here.
 
 ## Disclaimer
 
