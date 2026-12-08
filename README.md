@@ -1,6 +1,8 @@
 # AI Job Searcher
 
-A job search assistant built on **Claude Code** and the **Playwright MCP**. It finds job ads, filters and ranks them, and pre-fills application forms. A person reviews everything and does the final submit.
+**Version 2.0.** The original version 1 is kept on the [`v1` branch](../../tree/v1) for reference but is no longer maintained.
+
+A job search assistant built on Claude Code and the Playwright MCP. It finds job ads, filters and ranks them, and pre-fills application forms. A person reviews everything and does the final submission.
 
 ## Features
 
@@ -26,9 +28,9 @@ A job search assistant built on **Claude Code** and the **Playwright MCP**. It f
 2. Install Claude Code and the Playwright MCP (extension mode, so it uses your own Chrome).
 3. Open Claude Code in the folder and ask it to follow `task.md`.
 
-Scripted scan (optional):
+### Scripted scan (optional)
 
-```
+```bash
 cd scan
 pip install -r requirements.txt
 python -m playwright install chromium
@@ -42,9 +44,19 @@ python report.py
 
 Edit the company lists in `feeds.py`, `workday.py` and `other.py`, and the filters in `common.py`, to match your own search.
 
+## Use responsibly
+
+- Respect each site's terms of use and robots.txt. Prefer official public feeds and APIs.
+- Keep request rates low; the scanners use strict page limits on purpose.
+- Never use it to mass-apply. It is built to help one person review and apply to roles they actually want.
+
 ## Privacy
 
 `profile.md`, resumes, trackers (`*.csv`), logs and `.env` files are listed in `.gitignore`. Keep personal details out of the repo.
+
+## Disclaimer
+
+Not affiliated with Anthropic, Microsoft (Playwright) or any job board or applicant tracking system listed above.
 
 ## License
 
