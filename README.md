@@ -1,6 +1,6 @@
 # AI Job Searcher
 
-**Version 2.0.** The original version 1 is kept on the [`v1` branch](https://github.com/echooff16/AI-Job-Searcher/tree/v1) ([v1.0 release](https://github.com/echooff16/AI-Job-Searcher/releases/tag/v1.0)) for reference but is no longer maintained.
+**Version 2.0.** The original version 1 is kept as the [v1.0 release](https://github.com/echooff16/AI-Job-Searcher/releases/tag/v1.0) ([browse v1 code](https://github.com/echooff16/AI-Job-Searcher/tree/v1.0)) for reference but is no longer maintained.
 
 A job search assistant built on Claude Code and the Playwright MCP. It finds job ads, filters and ranks them, and pre-fills application forms. A person reviews everything and does the final submission.
 
