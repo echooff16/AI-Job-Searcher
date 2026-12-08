@@ -51,8 +51,7 @@ Edit the company lists in `feeds.py`, `workday.py` and `other.py`, and the filte
 - Never use it to mass-apply. It is built to help one person review and apply to roles they actually want.
 
 ## Privacy
-
-`profile.md`, resumes, trackers (`*.csv`), logs and `.env` files are listed in `.gitignore`. Keep personal details out of the repo.
+Keep `profile.md`, `task.md`, resumes, trackers (`*.csv`), logs and `.env` files out of the repo. Only the templates and code belong here.
 
 ## Disclaimer
 
