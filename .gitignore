@@ -1,0 +1,19 @@
+# Personal details and documents
+profile.md
+*.pdf
+*.docx
+
+# Trackers, results and logs
+*.csv
+!examples/*.csv
+logs/
+*.log
+scan/data/
+
+# Environment files
+.env
+
+# Python and tool folders
+__pycache__/
+.venv/
+.playwright-mcp/
