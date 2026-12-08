@@ -28,11 +28,11 @@ I built this during my own graduate job search to replace hours of manual search
 ## How it works
 
 ```
-                     ┌──────────────────── scan/ (Python) ────────────────────┐
+                     ┌──────────────────── scan/ (Python) ───────────────────────────┐
 company lists ──────►│ feeds.py · workday.py · other.py · boards.py · extra_sites.py │
-                     │            common.py (shared filters)                   │
-                     │      process.py (rank)  ─►  report.py (summary)        │
-                     └──────────────────────────────┬──────────────────────────┘
+                     │            common.py (shared filters)                         │
+                     │      process.py (rank)  ─►  report.py (summary)               │
+                     └──────────────────────────────┬────────────────────────────────┘
                                                     ▼
                                                jobs.csv (ranked shortlist)
                                                     │
