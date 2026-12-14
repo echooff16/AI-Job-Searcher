@@ -21,6 +21,7 @@ KNOWN = {
     "hipages": [("gh", "hipagesgroup")], "Prezzee": [("gh", "prezzee")], "Quantium": [("gh", "quantium")],
     "Who Gives A Crap": [("gh", "whogivesacrap")], "Algolia": [("gh", "algolia")], "Vercel": [("gh", "vercel")],
     "MongoDB": [("gh", "mongodb")], "Databricks": [("gh", "databricks")], "Karbon": [("gh", "karbon")], "Axon": [("gh", "axon")],
+    "Thiess": [("gh", "thiess")], "KPMG": [("sr", "KPMGAustralia")],  # watchlist additions (14 Dec 2026)
     "MYOB": [("lever", "myob-2")], "Envato": [("lever", "envato-2")], "Deputy": [("lever", "deputy")], "Kogan": [("lever", "kogan")],
     "Zeller": [("lever", "Zeller")], "Mable": [("lever", "mable")], "Megaport": [("lever", "megaport")], "Q-CTRL": [("lever", "q-ctrl")],
     "PEXA": [("lever", "pexa")], "Plenti": [("lever", "plenti")], "Atomi": [("lever", "atomi")], "Brighte": [("lever", "brighte")],

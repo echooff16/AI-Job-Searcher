@@ -1,0 +1,4 @@
+company,careers_url,ats,tier,notes
+Example Pty Ltd,https://careers.example.com/jobs,greenhouse,1,Greenhouse slug example-pty-ltd (public JSON feed)
+Sample Software Co,https://www.sample-software.example/careers,workday,1,Workday tenant sample.wd3 site Sample_Careers
+Demo Engineering Group,https://www.demo-engineering.example/careers,other,2,No public feed; scanner parses the careers page

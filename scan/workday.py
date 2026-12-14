@@ -15,6 +15,9 @@ TENANTS = [
     ("Cotality", "cotality.wd115/AUS"), ("ResMed", "resmed.wd3/ResMed_External_Careers"),
     ("Salesforce", "salesforce.wd12/External_Career_Site"), ("Dell", "dell.wd1/External"),
     ("HP", "hp.wd5/ExternalCareerSite"), ("CommBank", "cba.wd3/CommBank_Careers"),
+    # watchlist additions (14 Dec 2026)
+    ("Cochlear", "cochlear.wd3/Cochlear_Careers"), ("Aurecon", "aurecongroup.wd3/aurecon"),
+    ("Rio Tinto", "site:wd3/riotinto/RioTinto_Careers"),
 ]
 KW = ["graduate", "junior", "associate", "entry level", "support", "engineer", "analyst", "developer"]
 
@@ -29,18 +32,26 @@ def wd_post(sess, base, body):
 
 
 def scan(company, spec, out, log):
-    host, site = spec.split("/")
-    tenant = host.split(".")[0]
-    base = f"https://{host}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
-    pub = f"https://{host}.myworkdayjobs.com/en-US/{site}"
+    if spec.startswith("site:"):   # myworkdaysite.com form, e.g. site:wd3/riotinto/RioTinto_Careers
+        wd, tenant, site = spec[5:].split("/")
+        origin = f"https://{wd}.myworkdaysite.com"
+        base = f"{origin}/wday/cxs/{tenant}/{site}"
+        pub = f"{origin}/recruiting/{tenant}/{site}"
+        host = wd
+    else:
+        host, site = spec.split("/")
+        tenant = host.split(".")[0]
+        origin = f"https://{host}.myworkdayjobs.com"
+        base = f"{origin}/wday/cxs/{tenant}/{site}"
+        pub = f"{origin}/en-US/{site}"
     sess = requests.Session()
-    sess.headers.update({**HDR, "Content-Type": "application/json", "Origin": f"https://{host}.myworkdayjobs.com",
+    sess.headers.update({**HDR, "Content-Type": "application/json", "Origin": origin,
                          "Referer": pub})
     seen, n_req, status = {}, 0, "ok"
     for kw in KW:
         off, total = 0, None
         while True:
-            body = {"appliedFacets": {}, "limit": 20, "offset": off, "searchText": kw + " australia" if company in ("Salesforce", "Dell", "HP", "Kyndryl", "Agilent", "Zendesk", "Domain (CoStar)") else kw}
+            body = {"appliedFacets": {}, "limit": 20, "offset": off, "searchText": kw + " australia" if company in ("Salesforce", "Dell", "HP", "Kyndryl", "Agilent", "Zendesk", "Domain (CoStar)", "Cochlear", "Aurecon", "Rio Tinto") else kw}
             try:
                 r = wd_post(sess, base, body)
             except Exception as e:

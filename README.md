@@ -1,12 +1,12 @@
 # AI Job Search Agent
 
-![version](https://img.shields.io/badge/version-2.0-blue) ![python](https://img.shields.io/badge/python-3.x-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-2.1-blue) ![python](https://img.shields.io/badge/python-3.x-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 An agent workflow that finds, filters and ranks job openings, then prepares applications for human review. Python scanners collect roles in bulk from public job feeds; Claude Code with the Playwright MCP handles the browser work: checking that postings are live and pre-filling application forms. A human always reviews and clicks Submit.
 
 I built this during my own graduate job search to replace hours of manual searching with a repeatable, auditable run.
 
-> **Version 2.0.** Version 1 (browser-only agent) is kept as the [v1.0 release](https://github.com/echooff16/AI-Job-Searcher/releases/tag/v1.0) ([browse v1 code](https://github.com/echooff16/AI-Job-Searcher/tree/v1.0)) for reference but is no longer maintained.
+> **Version 2.1.** Version 1 (browser-only agent) is kept as the [v1.0 release](https://github.com/echooff16/AI-Job-Searcher/releases/tag/v1.0) ([browse v1 code](https://github.com/echooff16/AI-Job-Searcher/tree/v1.0)) for reference but is no longer maintained.
 
 ---
 
@@ -76,6 +76,17 @@ Each rule came from something that went wrong in real use.
 
 ---
 
+## Target employer watchlist
+
+Besides broad scans, the agent can track a fixed list of employers the user most wants to work for.
+
+- **The list is a CSV** (`data/watchlist_top100.csv`) with one row per company: `company`, `careers_url` (the company's own careers page, never a job board), `ats` (`workday`, `greenhouse`, `lever`, `smartrecruiters`, `successfactors` or `other`), `tier` and `notes` (feed slug, Workday site name, or why a site can't be read). The real list is private and excluded by `.gitignore`; see `examples/watchlist_sample.csv` for the format.
+- **Feeds first, careers pages as fallback.** `scan/watchlist_scan.py` reads each row and picks the reader from `ats`, `careers_url` and `notes`: public feeds first (Workday CXS, Greenhouse, Lever, SmartRecruiters, Ashby, using the fetchers in `scan/workday.py` and `scan/feeds.py`), then SuccessFactors, Phenom, Oracle HCM and Eightfold search pages where the notes name them. Companies with no feed fall back to a logged-out read of their careers page.
+- **`tier`** sets priority: tier 1 for core targets (for example software and AI employers), tier 2 for secondary targets (for example firms in other industries with digital teams). Tier feeds into the ranking.
+- **Same filters and caps** as every other scan: the shared skip rules in `common.py`, Australia-only, postings older than `--days` skipped (default 14), roles already in `applied.csv` or `rejections_full.csv` skipped (if those files exist), each company checked once per run, at most `--max-ads` full ads opened (default 30), and a site is dropped at its first CAPTCHA, 403 or bot check. It never applies or signs in, and tracker files are read, never written. Results go to `scan/data/watchlist/`.
+
+---
+
 ## What's new in v2
 
 - **Python scanners** (`scan/`) collect roles in bulk from job feeds, Workday sites and other sources before the agent opens a browser.
@@ -85,6 +96,10 @@ Each rule came from something that went wrong in real use.
 - **Clearer task spec** with explicit phases and stop points.
 - **`profile.template.md`** replaces `profile.example.md`; all personal details live in one private file.
 - **New guardrails** from real use (dropdown verification, shared-tab rule).
+
+**Changelog**
+
+- v2.1: target employer watchlist with ATS-feed scanning.
 
 ---
 
@@ -112,6 +127,7 @@ Each rule came from something that went wrong in real use.
    ```
 4. Copy `task.template.md` to `task.md` and `profile.template.md` to `profile.md`, fill them in, and add your resume PDF.
 5. Edit the company lists in `scan/feeds.py`, `scan/workday.py` and `scan/other.py`, and the filters in `scan/common.py`.
+6. Optional: copy `examples/watchlist_sample.csv` to `data/watchlist_top100.csv` and replace the rows with your target employers (careers URL, ATS type, tier). `scan/watchlist_scan.py` uses the sample file if `data/watchlist_top100.csv` is missing.
 
 ### Run a scan
 
@@ -125,6 +141,7 @@ python other.py
 python boards.py      # optional, logged-out job board pages
 python process.py
 python report.py
+python watchlist_scan.py   # optional: --watchlist data/watchlist_top100.csv --days 14 --max-ads 30
 ```
 
 ### Run the agent
