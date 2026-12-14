@@ -17,3 +17,6 @@ scan/data/
 __pycache__/
 .venv/
 .playwright-mcp/
+
+# Private target employer watchlist
+data/watchlist_top100.csv
