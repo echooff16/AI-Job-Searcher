@@ -6,6 +6,12 @@ An agent workflow that finds, filters and ranks job openings, then prepares appl
 
 I built this during my own graduate job search to replace hours of manual searching with a repeatable, auditable run.
 
+## Demo
+
+▶️ **[Watch the 2-minute demo](https://drive.google.com/file/d/1T8xHn8DudixBdVhaO0vPGqEOl1_vIlV4/view?usp=drive_link)**
+
+The agent scans 1,153 live listings from three companies in about 9 seconds, filters out 1,152 with a reason for each, then pre-fills the top role's application form with test details and stops before Submit. The written answer and resume are always left for a human.
+
 > **Version 2.1.** Version 1 (browser-only agent) is kept as the [v1.0 release](https://github.com/echooff16/AI-Job-Searcher/releases/tag/v1.0) ([browse v1 code](https://github.com/echooff16/AI-Job-Searcher/tree/v1.0)) for reference but is no longer maintained.
 
 ---
